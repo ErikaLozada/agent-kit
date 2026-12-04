@@ -12,6 +12,7 @@ A fast, 2-minute end-of-session check and learning loop — lighter than `sessio
 - Run `git status --short` and today's commits (`git log --since="midnight" --oneline`).
 - Run `git fetch -q && git status -sb` to catch unpushed commits or remote commits made from another machine before they collide at push time.
 - If the repo has `Makefile` with `status`, check `make status` for dirty worktrees or unfinished tasks.
+- Check for long-running processes the session started and left behind (preview or dev servers, watchers, headless browsers): `ps -u "$USER" -o pid,etime,pcpu,args --sort=-pcpu | head -15`, and `pgrep -fa .claude/worktrees` for anything still tied to a worktree. Stop the ones this session started; ask before stopping anything else.
 - Note any uncommitted changes, failing tests, or open threads to hand off to tomorrow's session.
 
 ## 2. Mine real friction from this session
